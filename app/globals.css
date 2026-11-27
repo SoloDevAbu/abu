@@ -91,6 +91,7 @@
 
 /* Portfolio shell palette */
 @theme {
+  --breakpoint-3xl: 112.5rem; /* 1800px — used by full-size dashboard */
     --color-paper: #f4f3ee;
     --color-paper-deep: #ebe9e1;
     --color-ink: #141413;

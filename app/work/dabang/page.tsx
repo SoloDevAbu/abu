@@ -108,12 +108,12 @@ function Card({
   return (
     <section
       className={cn(
-        "rounded-[20px] bg-white p-5 shadow-[0_4px_20px_rgba(238,238,238,0.5)] sm:p-6 2xl:p-8",
+        "rounded-[20px] bg-white p-5 shadow-[0_4px_20px_rgba(238,238,238,0.5)] sm:p-6 3xl:p-8",
         className
       )}
     >
       <div className="flex items-start justify-between gap-4">
-        <h2 className="text-lg font-semibold text-[#05004E] 2xl:text-xl">
+        <h2 className="text-lg font-semibold text-[#05004E] 3xl:text-xl">
           {title}
         </h2>
         {action}
@@ -132,7 +132,7 @@ export default function DabangPage() {
       )}
     >
       <DashboardShell>
-        <main className="grid grid-cols-12 gap-4 p-4 sm:gap-6 sm:p-6 2xl:gap-8 2xl:p-8">
+        <main className="grid grid-cols-12 gap-4 p-4 sm:gap-6 sm:p-6 3xl:gap-8 3xl:p-8">
           <Card
             title="Today's Sales"
             className="col-span-12 xl:col-span-7"
@@ -142,14 +142,14 @@ export default function DabangPage() {
               </button>
             }
           >
-            <p className="-mt-2 text-sm text-[#737791] 2xl:text-base">
+            <p className="-mt-2 text-sm text-[#737791] 3xl:text-base">
               Sales Summary
             </p>
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 2xl:mt-10 2xl:gap-8">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:gap-2.5 2xl:gap-3 3xl:mt-10 3xl:gap-8">
               {stats.map(({ value, label, delta, bg, icon, Icon }) => (
                 <li
                   key={label}
-                  className="rounded-2xl p-4 2xl:p-5"
+                  className="rounded-2xl p-4 xl:px-3 2xl:px-4 3xl:p-5"
                   style={{ backgroundColor: bg }}
                 >
                   <span
@@ -161,10 +161,10 @@ export default function DabangPage() {
                   <p className="mt-4 text-2xl font-semibold text-[#151D48]">
                     {value}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[#425166] 2xl:text-base">
+                  <p className="mt-1 text-sm font-medium whitespace-nowrap text-[#425166] xl:text-[13px] 2xl:text-sm 3xl:text-base">
                     {label}
                   </p>
-                  <p className="mt-2 text-[11px] font-medium text-[#4079ED] 2xl:text-xs">
+                  <p className="mt-2 text-[11px] font-medium text-[#4079ED] 3xl:text-xs">
                     {delta}
                   </p>
                 </li>
@@ -249,16 +249,16 @@ export default function DabangPage() {
           </Card>
 
           <Card title="Top Products" className="col-span-12 xl:col-span-5">
-            <div className="-mx-5 mt-4 overflow-x-auto sm:-mx-6 2xl:-mx-8">
+            <div className="-mx-5 mt-4 overflow-x-auto sm:-mx-6 3xl:-mx-8">
               <table className="w-full min-w-[480px] text-left">
                 <thead>
                   <tr className="border-b border-[#EDF2F6] text-[13px] text-[#96A5B8]">
-                    <th className="py-3 pl-5 font-normal sm:pl-6 2xl:pl-8">
+                    <th className="py-3 pl-5 font-normal sm:pl-6 3xl:pl-8">
                       #
                     </th>
                     <th className="py-3 font-normal">Name</th>
                     <th className="py-3 font-normal">Popularity</th>
-                    <th className="py-3 pr-5 text-right font-normal sm:pr-6 2xl:pr-8">
+                    <th className="py-3 pr-5 text-right font-normal sm:pr-6 3xl:pr-8">
                       Sales
                     </th>
                   </tr>
@@ -269,7 +269,7 @@ export default function DabangPage() {
                       key={p.name}
                       className="border-b border-[#EDF2F6] text-sm text-[#444A6D] last:border-0"
                     >
-                      <td className="py-4 pl-5 sm:pl-6 2xl:pl-8">
+                      <td className="py-4 pl-5 sm:pl-6 3xl:pl-8">
                         {String(i + 1).padStart(2, "0")}
                       </td>
                       <td className="py-4 pr-4">{p.name}</td>
@@ -287,7 +287,7 @@ export default function DabangPage() {
                           />
                         </div>
                       </td>
-                      <td className="py-4 pr-5 text-right sm:pr-6 2xl:pr-8">
+                      <td className="py-4 pr-5 text-right sm:pr-6 3xl:pr-8">
                         <span
                           className="inline-block rounded-lg border px-2.5 py-0.5 text-xs"
                           style={{
@@ -343,7 +343,7 @@ export default function DabangPage() {
           </Card>
         </main>
       </DashboardShell>
-      <WorkNav slug="dabang" />
+      <WorkNav slug="dabang" align="right" />
     </div>
   )
 }

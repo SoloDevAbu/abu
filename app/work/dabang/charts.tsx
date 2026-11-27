@@ -95,9 +95,14 @@ export function VisitorInsights() {
           />
         </div>
       </div>
-      <div className="mt-3 ml-9 flex justify-between text-[11px] text-[#464E5F] sm:text-xs">
+      <div className="mt-3 ml-9 flex justify-between text-[11px] text-[#464E5F] sm:text-xs xl:text-[11px] 2xl:text-xs">
         {MONTHS.map((m, i) => (
-          <span key={m} className={cn(i % 2 === 1 && "hidden sm:inline")}>
+          <span
+            key={m}
+            className={cn(
+              i % 2 === 1 && "hidden sm:inline xl:hidden 2xl:inline"
+            )}
+          >
             {m}
           </span>
         ))}
@@ -173,8 +178,8 @@ export function TotalRevenue() {
       <div className="mt-3 ml-9 flex justify-around text-[11px] text-[#7B91B0] sm:text-xs">
         {revenue.map((d) => (
           <span key={d.day}>
-            <span className="2xl:hidden">{d.day.slice(0, 3)}</span>
-            <span className="hidden 2xl:inline">{d.day}</span>
+            <span className="3xl:hidden">{d.day.slice(0, 3)}</span>
+            <span className="hidden 3xl:inline">{d.day}</span>
           </span>
         ))}
       </div>

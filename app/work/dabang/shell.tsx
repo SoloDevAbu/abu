@@ -34,7 +34,7 @@ const nav = [
 function Logo() {
   return (
     <div className="flex items-center gap-4">
-      <span className="grid size-12 place-items-center rounded-lg bg-[#5D5FEF] text-white 2xl:size-14">
+      <span className="grid size-12 place-items-center rounded-lg bg-[#5D5FEF] text-white 3xl:size-14">
         <svg
           viewBox="0 0 24 24"
           className="size-6"
@@ -49,7 +49,7 @@ function Logo() {
           <path d="M9.5 9.5 14.5 14.5" />
         </svg>
       </span>
-      <span className="text-[26px] font-semibold text-[#151D48] 2xl:text-[30px]">
+      <span className="text-[26px] font-semibold text-[#151D48] 3xl:text-[30px]">
         Dabang
       </span>
     </div>
@@ -81,7 +81,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <aside
         id="dabang-sidebar"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col overflow-y-auto bg-white px-6 py-8 transition-transform duration-300 xl:w-[260px] xl:translate-x-0 2xl:w-[345px] 2xl:px-11 2xl:py-12",
+          "fixed inset-y-0 left-0 z-50 no-scrollbar flex w-[280px] flex-col overflow-y-auto bg-white px-6 py-8 transition-transform duration-300 3xl:w-[345px] 3xl:px-11 3xl:py-12 xl:w-[260px] xl:translate-x-0 [@media(max-height:760px)]:py-6",
           open ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         )}
       >
@@ -96,7 +96,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav className="mt-12 space-y-2 2xl:mt-14 2xl:space-y-4">
+        <nav className="mt-10 space-y-1.5 3xl:mt-14 3xl:space-y-3 [@media(max-height:760px)]:mt-6 [@media(max-height:760px)]:space-y-0.5">
           {nav.map(({ label, Icon }) => {
             const isActive = active === label
             return (
@@ -108,7 +108,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 }}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex h-14 w-full items-center gap-6 rounded-2xl px-6 text-left text-[17px] transition-colors 2xl:h-16 2xl:text-lg",
+                  "flex h-[52px] w-full shrink-0 items-center gap-5 rounded-2xl px-6 text-left text-base transition-colors 3xl:h-16 3xl:gap-6 3xl:text-lg [@media(max-height:760px)]:h-11",
                   isActive
                     ? "bg-[#5D5FEF] font-semibold text-white shadow-[0_20px_50px_rgba(55,69,87,0.1)]"
                     : "text-[#737791] hover:bg-[#F5F5FF] hover:text-[#5D5FEF]"
@@ -124,7 +124,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[#5D5FEF] px-6 pt-8 pb-6 text-center text-white">
+        <div className="relative mt-auto shrink-0 overflow-hidden rounded-[20px] bg-[#5D5FEF] px-6 pt-8 pb-6 text-center text-white [@media(max-height:900px)]:hidden 3xl:[@media(max-height:1100px)]:hidden">
           <span
             className="absolute -top-16 -right-10 size-44 rounded-full bg-white/8"
             aria-hidden
@@ -159,9 +159,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <div className="xl:pl-[260px] 2xl:pl-[345px]">
+      <div className="3xl:pl-[345px] xl:pl-[260px]">
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur">
-          <div className="flex items-center gap-3 px-4 py-4 sm:px-6 2xl:gap-8 2xl:px-10 2xl:py-7">
+          <div className="flex items-center gap-3 px-4 py-4 3xl:gap-8 3xl:px-10 3xl:py-7 sm:px-6">
             <button
               className="-ml-1 grid size-10 place-items-center rounded-lg text-[#151D48] hover:bg-[#F5F5F5] xl:hidden"
               onClick={() => setOpen(true)}
@@ -171,24 +171,24 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="size-6" />
             </button>
-            <h1 className="text-2xl font-semibold text-[#151D48] 2xl:text-4xl">
+            <h1 className="text-2xl font-semibold text-[#151D48] 3xl:text-4xl">
               Dashboard
             </h1>
 
-            <label className="ml-auto hidden h-12 flex-1 items-center gap-3 rounded-2xl bg-[#F9FAFB] px-5 md:flex md:max-w-[420px] 2xl:ml-24 2xl:h-[60px] 2xl:max-w-[513px] 2xl:gap-4 2xl:px-6">
+            <label className="ml-auto hidden h-12 flex-1 items-center gap-3 rounded-2xl bg-[#F9FAFB] px-5 3xl:ml-24 3xl:h-[60px] 3xl:max-w-[513px] 3xl:gap-4 3xl:px-6 md:flex md:max-w-[420px]">
               <Search
-                className="size-5 text-[#5D5FEF] 2xl:size-6"
+                className="size-5 text-[#5D5FEF] 3xl:size-6"
                 strokeWidth={2.4}
               />
               <input
                 type="search"
                 placeholder="Search here..."
-                className="w-full bg-transparent text-base text-[#151D48] outline-none placeholder:text-[#737791] 2xl:text-lg"
+                className="w-full bg-transparent text-base text-[#151D48] outline-none placeholder:text-[#737791] 3xl:text-lg"
               />
             </label>
 
             <button
-              className="hidden items-center gap-3 px-2 text-[#374557] lg:flex 2xl:ml-auto"
+              className="hidden items-center gap-3 px-2 text-[#374557] 3xl:ml-auto lg:flex"
               aria-label="Language: English (US)"
             >
               <svg
@@ -213,18 +213,18 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </button>
 
             <button
-              className="relative ml-auto grid size-10 place-items-center rounded-lg bg-[#FFFAF1] text-[#FFA412] md:ml-0 2xl:ml-4 2xl:size-12"
+              className="relative ml-auto grid size-10 place-items-center rounded-lg bg-[#FFFAF1] text-[#FFA412] 3xl:ml-4 3xl:size-12 md:ml-0"
               aria-label="Notifications"
             >
-              <Bell className="size-5 2xl:size-6" />
+              <Bell className="size-5 3xl:size-6" />
               <span className="absolute top-2 right-2.5 size-2 rounded-full bg-[#FF5B5B] ring-2 ring-[#FFFAF1]" />
             </button>
 
-            <button className="flex items-center gap-4 2xl:ml-4">
+            <button className="flex items-center gap-4 3xl:ml-4">
               <Img
                 src="/work/dabang/avatar.webp"
                 alt="Musfiq"
-                className="size-10 rounded-xl object-cover 2xl:size-[60px] 2xl:rounded-2xl"
+                className="size-10 rounded-xl object-cover 3xl:size-[60px] 3xl:rounded-2xl"
               />
               <span className="hidden text-left sm:block">
                 <span className="block text-base font-medium text-[#151D48]">
@@ -232,7 +232,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 </span>
                 <span className="block text-sm text-[#737791]">Admin</span>
               </span>
-              <ChevronDown className="hidden size-4 text-[#151D48] sm:block 2xl:ml-8" />
+              <ChevronDown className="hidden size-4 text-[#151D48] 3xl:ml-8 sm:block" />
             </button>
           </div>
           <div className="px-4 pb-4 md:hidden">

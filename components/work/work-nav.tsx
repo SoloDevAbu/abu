@@ -2,19 +2,30 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
 import { designProjects, getProject } from "@/lib/projects"
+import { cn } from "@/lib/utils"
 
 /**
  * Small floating control shown on every design build so a reviewer can get
  * back to the portfolio (or step to the next build) without hunting for it.
+ * `align="right"` keeps it clear of a left sidebar.
  */
-export function WorkNav({ slug }: { slug: string }) {
+export function WorkNav({
+  slug,
+  align = "left",
+}: {
+  slug: string
+  align?: "left" | "right"
+}) {
   const { project, index, next } = getProject(slug)
   const pad = (n: number) => String(n).padStart(2, "0")
 
   return (
     <nav
       aria-label="Portfolio navigation"
-      className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-1 rounded-full bg-[#141413]/92 p-1 font-sans text-[13px] text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-md sm:left-5 sm:translate-x-0"
+      className={cn(
+        "fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-1 rounded-full bg-[#141413]/92 p-1 font-sans text-[13px] text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-md sm:translate-x-0",
+        align === "left" ? "sm:left-5" : "sm:right-5 sm:left-auto"
+      )}
     >
       <Link
         href="/#work"

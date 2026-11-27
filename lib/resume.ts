@@ -1,6 +1,6 @@
 export const profile = {
   name: "Abu Bakkar Siddique",
-  role: "Front-end Developer",
+  role: "Full-Stack Developer",
   location: "Silchar, Assam, India",
   email: "abubakkar2502@gmail.com",
   resume: "/Abu_Bakkar_Siddique_Resume.pdf",

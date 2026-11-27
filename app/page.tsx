@@ -101,7 +101,7 @@ function Hero() {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/60" />
           <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
         </span>
-        Open to front-end roles · {profile.location}
+        {profile.role} · {profile.location}
       </p>
 
       <h1 className="mt-6 text-[clamp(2.75rem,7.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.045em]">
@@ -111,10 +111,9 @@ function Hero() {
 
       <div className="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
         <p className="max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-          Front-end developer who turns design files into responsive,
-          production-grade interfaces. A year of shipping full-stack product at
-          Tayog means I care as much about the data behind a screen as the
-          spacing on it.
+          I build web products end to end — from the database schema and APIs to
+          the interface people actually touch. I care about pixel-accurate,
+          responsive UI as much as the systems that keep it fast.
         </p>
         <div className="flex flex-wrap items-center gap-3 md:justify-end">
           <a
@@ -160,15 +159,12 @@ function Work() {
               01 / Selected work
             </p>
             <h2 className="mt-2 text-3xl font-medium tracking-tight md:text-4xl">
-              Seven designs, rebuilt in code.
+              Interfaces I&apos;ve built.
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-muted">
-            Each card opens a live, hand-coded page — not a screenshot. Every
-            build is responsive from 360px phones to wide desktops.{" "}
-            <span className="hidden pointer-fine:inline">
-              Hover a card to scroll the page.
-            </span>
+            Dashboards, storefronts and landing pages — each one live,
+            interactive and responsive from phone to wide desktop.
           </p>
         </div>
 
@@ -191,9 +187,7 @@ function Work() {
         </div>
 
         <p className="mt-14 border-t border-rule pt-5 font-mono text-[11px] leading-relaxed text-ink-muted">
-          Visual designs come from community UI files and belong to their
-          original designers. The front-end — layout, components, interactions
-          and responsive behaviour — is my own.
+          Visual designs by their original authors from the Figma Community.
         </p>
       </div>
     </section>
@@ -377,7 +371,7 @@ function Footer() {
           07 / Contact
         </p>
         <h2 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.035em]">
-          Building something that needs a careful front-end? Let&apos;s talk.
+          Have a product to build or a team I&apos;d fit into? Let&apos;s talk.
         </h2>
         <a
           href={`mailto:${profile.email}`}

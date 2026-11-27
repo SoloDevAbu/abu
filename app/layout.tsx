@@ -9,11 +9,11 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
   title: {
-    default: "Abu Bakkar Siddique — Front-end Developer",
+    default: "Abu Bakkar Siddique — Full-Stack Developer",
     template: "%s — Abu Bakkar Siddique",
   },
   description:
-    "Portfolio of Abu Bakkar Siddique, a front-end developer who turns design files into responsive, production-grade interfaces.",
+    "Abu Bakkar Siddique is a full-stack developer building fast, well-crafted web products with Next.js, TypeScript and Node.js.",
 }
 
 export const viewport: Viewport = {
